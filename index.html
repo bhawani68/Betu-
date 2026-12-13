@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Radha ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Dancing+Script:wght@600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#3b101d,#701e36,#3b101d);
+  color:#fff4e5;
+  font-family:'Cormorant Garamond',serif;
+  overflow-x:hidden;
+  text-align:center;
+}
+.screen{
+  display:none;
+  min-height:100vh;
+  padding:32px 18px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  animation:fade .6s ease;
+}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+h1{
+  font-family:'Dancing Script',cursive;
+  color:#f8d88d;
+  font-size:clamp(2.3rem,8vw,3.8rem);
+  margin-bottom:14px;
+  line-height:1.15;
+}
+p{font-size:1.28rem;line-height:1.65;max-width:580px;margin:8px auto}
+.small{font-size:1.05rem;opacity:.88}
+.big{font-size:1.45rem;font-weight:700}
+
+.card{
+  background:#fff1df;
+  color:#532332;
+  border:2px solid #e7bd76;
+  border-radius:18px;
+  padding:24px 20px;
+  width:min(100%,540px);
+  box-shadow:0 15px 40px #17050b66;
+  margin:12px auto;
+}
+.letter{
+  white-space:pre-line;
+  text-align:left;
+  font-size:1.16rem;
+  line-height:1.78;
+  max-height:60vh;
+  overflow-y:auto;
+  padding-right:6px;
+}
+.letter::-webkit-scrollbar{width:6px}
+.letter::-webkit-scrollbar-thumb{background:#d4a359;border-radius:10px}
+
+button{
+  border:0;
+  border-radius:30px;
+  background:#e9c27c;
+  color:#491b2b;
+  padding:13px 26px;
+  margin:9px 6px;
+  font-size:1.1rem;
+  font-family:inherit;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+  box-shadow:0 6px 18px #1a060c44;
+}
+button:hover{transform:scale(1.05);background:#ffe0a0}
+button.secondary{background:#f7e9dc}
+button.dark-btn{
+  background:linear-gradient(135deg,#260710,#591227);
+  color:#f8d88d;
+  border:1.5px solid #e9c27c;
+}
+
+.envelope{font-size:96px;cursor:pointer;animation:bounce 1.5s infinite;user-select:none}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+.gift{font-size:90px;margin:12px}
+
+.checklist{width:min(100%,460px);text-align:left;margin:16px auto}
+.check-item{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:#fff1df;
+  color:#532332;
+  padding:13px 15px;
+  margin:9px 0;
+  border-radius:12px;
+  font-size:1.22rem;
+  font-weight:600;
+  cursor:pointer;
+}
+.check-item input{width:22px;height:22px;accent-color:#9a3451}
+.progress{
+  height:9px;
+  background:#ffffff44;
+  border-radius:20px;
+  width:min(100%,420px);
+  overflow:hidden;
+  margin:12px auto;
+}
+.progress-fill{height:100%;width:0;background:#f8d88d;transition:.3s}
+
+.countdown{font-size:5rem;color:#f8d88d;font-family:'Dancing Script',cursive}
+
+/* Custom SVG Ice Cream Animation */
+.icecream-scene{
+  height:220px;
+  width:200px;
+  position:relative;
+  margin:10px auto;
+  overflow:hidden;
+}
+.svg-cone{
+  position:absolute;
+  bottom:-140px;
+  left:50%;
+  transform:translateX(-50%);
+  animation:riseCone 1.2s ease-out forwards;
+}
+.svg-scoop{
+  position:absolute;
+  top:-120px;
+  left:50%;
+  transform:translateX(-50%);
+  animation:dropScoop 1.1s 1s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes riseCone{to{bottom:10px}}
+@keyframes dropScoop{to{top:26px}}
+
+/* Mood Sliders */
+.slider-group{margin:16px 0;text-align:left}
+.slider-header{
+  display:flex;
+  justify-content:space-between;
+  font-size:1.2rem;
+  font-weight:700;
+  margin-bottom:6px;
+}
+input[type=range]{
+  width:100%;
+  accent-color:#9a3451;
+  height:8px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.summary-list{
+  text-align:left;
+  font-size:1.18rem;
+  line-height:1.8;
+  list-style:none;
+}
+
+.heart{
+  position:fixed;
+  bottom:-30px;
+  animation:floatUp 6s linear infinite;
+  pointer-events:none;
+  opacity:.75;
+}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- 1. INTRO -->
+<section class="screen active" id="intro">
+  <h1>Hey, Dimple... ❤️</h1>
+  <p>Ek choti si surprise journey hai tumhare liye, meri Radha.</p>
+  <div class="envelope" onclick="show('letter')">💌</div>
+  <p class="small">Tap the letter to open it</p>
+</section>
+
+<!-- 2. 273-DAY JOURNEY LETTER -->
+<section class="screen" id="letter">
+  <h1>For My Radha ❤️</h1>
+  <div class="card">
+    <div class="letter">Meri pyaari Dimple,
+
+Aaj jab main peeche mudkar dekhta hoon, toh yakeen nahi hota ki uss ek pehle message se lekar aaj tak ke 273 din itni khoobsurti se beet gaye. Yaad hai jab humne pehli baar baat shuru ki thi? Tab shayad hum dono ko bhi nahi pata tha ki ek choti si 'Hi' aur thodi si hesitant baatein dheere-dheere meri har subah ki pehli soch aur har raat ka aakhiri sukoon ban jayengi.
+
+In 273 dino mein humne kitna kuch saath dekha hai. Woh late-night conversations jab neend aankhon mein hoti thi par baat khatam karne ka mann nahi karta tha, woh bina baat ki hansi, choti-choti nok-jhok, aur phir ek dusre ko manane ka woh pyaara sa tareeka. Tumhari har ek baat, tumhari woh dimple wali smile, aur tumhara bachpana—sab kuch mere dil ke itne kareeb aa gaya hai ki ab tumhare bina ek din bhi adhoora sa lagta hai.
+
+Tum sirf meri girlfriend nahi ho, Radha, tum meri best friend, meri safe place, aur meri sabse badi khushi ho. Jab bhi din thoda heavy lagta hai, bas tumhara ek message ya tumhari awaaz sab kuch theek kar deti hai. In 273 dino ne mujhe sikhaya hai ki asli pyaar bade-bade waadon mein nahi, balki roz ke chote-chote moments mein hota hai—jaise tumhara meri care karna, mujh par haq jatana, aur har pal mere saath khade rehna.
+
+Aaj ye choti si surprise journey bas ek chota sa tareeka hai tumhe thank you bolne ka—mere life mein aane ke liye, mujhe itna pyaar dene ke liye, aur har ek din ko itna special banane ke liye. Ye 273 din toh bas shuruat hai, meri jaan; abhi toh humein saath mein hazaaron aur din, dher saari memories, aur poori zindagi bitani hai.
+
+Ab thoda sa muskurao, apni pyaari si dimple dikhao, aur aage badho—kyunki tumhare Krishna ne tumhare liye kuch chote-chote surprises chhupa rakhe hain. Ready for your gifts, meri princess?
+
+Hamesha tumhara,
+Your Krishna ❤️</div>
+  </div>
+  <button onclick="show('askBox')">Aage badhein? ❤️</button>
+</section>
+
+<!-- 3. ASK BOX -->
+<section class="screen" id="askBox">
+  <h1>Ek choti si baat...</h1>
+  <p>Ab ek chotu sa box kholna chahogi?? 🎁</p>
+  <div>
+    <button onclick="show('box')">Yesss! ❤️</button>
+    <button class="secondary" onclick="noBox()">No 🙈</button>
+  </div>
+  <p id="noMessage"></p>
+</section>
+
+<!-- 4. TREASURE BOX CHECKLIST -->
+<section class="screen" id="box">
+  <h1>Your Little Treasure Box 🎀</h1>
+  <p>Ab box kholo aur ek-ek surprise explore karo!</p>
+  <p class="small">Jo gift mil jaaye, usko tick kar dena ❤️</p>
+
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  <p id="progressText">0 / 5 found</p>
+
+  <div class="checklist">
+    <label class="check-item"><input type="checkbox" class="giftCheck"> Matching beads bracelet(s) 💛</label>
+    <label class="check-item"><input type="checkbox" class="giftCheck"> Pretty earrings ✨</label>
+    <label class="check-item"><input type="checkbox" class="giftCheck"> A little pendant 💖</label>
+    <label class="check-item"><input type="checkbox" class="giftCheck"> Finger rings 💍</label>
+    <label class="check-item"><input type="checkbox" class="giftCheck"> Your perfume 🌸</label>
+  </div>
+
+  <p id="allFound" style="display:none">Yayyy! Saare little treasures mil gaye! 🥹❤️</p>
+  <button id="boxNext" style="display:none" onclick="show('shirtAsk')">Next surprise? 💌</button>
+</section>
+
+<!-- 5. T-SHIRT -->
+<section class="screen" id="shirtAsk">
+  <h1>One More Surprise! 🐶</h1>
+  <p>Now ready for a lil more surprise?</p>
+  <div class="gift">🎁</div>
+  <button onclick="show('shirt')">Yesss, show me!</button>
+</section>
+
+<section class="screen" id="shirt">
+  <h1>For My Princess ❤️</h1>
+  <div class="gift">👕🐶</div>
+  <p>Ye T-shirt meri hai... aur ab tumhari!</p>
+  <p>Ispe tumhara favourite doggo bhi hai. 🐶</p>
+  <p class="big">Ab pehen ke dikhao na! 🥹</p>
+  <button onclick="show('princessGift')">Pehan li! ❤️</button>
+</section>
+
+<!-- 6. NEXT GIFT & KISS GATE -->
+<section class="screen" id="princessGift">
+  <h1>Meri Princess ke liye...</h1>
+  <p>Ek aur chotu sa gift hai! 🎀</p>
+  <div class="gift">🎁</div>
+  <button onclick="show('kiss')">Dikhao! 💗</button>
+</section>
+
+<section class="screen" id="kiss">
+  <h1>Ek minute! 🙈</h1>
+  <p>Pehle ek kiss toh banti hai! 😘</p>
+  <p class="small">Jab kiss de do, tab button dabana ❤️</p>
+  <div class="gift">💋</div>
+  <button onclick="startCountdown()">Kiss kar di! 😚</button>
+</section>
+
+<!-- 7. COUNTDOWN -->
+<section class="screen" id="timer">
+  <h1>Wait for it... ❤️</h1>
+  <p>Something sweet is coming!</p>
+  <div class="countdown" id="countdown">5</div>
+</section>
+
+<!-- 8. ICE CREAM REVEAL + TWO MOOD OPTIONS -->
+<section class="screen" id="icecream">
+  <h1>Surpriseeee! 🍦</h1>
+  <div class="icecream-scene">
+    <!-- Scoop -->
+    <svg class="svg-scoop" width="110" height="100" viewBox="0 0 110 100">
+      <circle cx="55" cy="52" r="40" fill="#ff9ebb"/>
+      <circle cx="30" cy="72" r="14" fill="#ff9ebb"/>
+      <circle cx="55" cy="76" r="15" fill="#ff9ebb"/>
+      <circle cx="80" cy="72" r="14" fill="#ff9ebb"/>
+      <circle cx="55" cy="14" r="9" fill="#d90429"/>
+      <path d="M55 6 Q63 0 68 5" stroke="#2b9348" stroke-width="3" fill="none"/>
+    </svg>
+    <!-- Waffle Cone -->
+    <svg class="svg-cone" width="100" height="120" viewBox="0 0 100 120">
+      <polygon points="12,10 88,10 50,115" fill="#e09f5a" stroke="#b57434" stroke-width="3"/>
+      <line x1="25" y1="35" x2="75" y2="35" stroke="#b57434" stroke-width="2"/>
+      <line x1="34" y1="62" x2="66" y2="62" stroke="#b57434" stroke-width="2"/>
+      <line x1="42" y1="88" x2="58" y2="88" stroke="#b57434" stroke-width="2"/>
+    </svg>
+  </div>
+  <h1>Your Fav Craving Meal...</h1>
+  <h1>ICEEEEEECREAMMM!!! 🍦❤️</h1>
+  <p>Because meri Radha deserves all the sweetness in the world! 🥹</p>
+  <p class="big" style="margin-top:16px">Ab ice cream ke baad mood kya hai? 👀</p>
+  <div>
+    <button onclick="openMood('soft')">Soft Love 🧸💕</button>
+    <button class="dark-btn" onclick="openMood('dark')">Dark Romance 🥀🔥</button>
+  </div>
+</section>
+
+<!-- 9. MOOD SLIDERS SCREEN -->
+<section class="screen" id="moodScreen">
+  <h1 id="moodTitle">Soft Love 🧸💕</h1>
+  <p id="moodSubtitle">Apne hisaab se sliders set karo, meri jaan...</p>
+  <div class="card" id="slidersContainer"></div>
+  <div>
+    <button onclick="lockMood()">Lock My Choices ❤️✨</button>
+    <button class="secondary" id="switchMoodBtn" onclick="toggleMood()">Switch to Dark Romance 🥀</button>
+  </div>
+</section>
+
+<!-- 10. FINALE KEEPSAKE -->
+<section class="screen" id="end">
+  <h1>That's All, My Love! ❤️</h1>
+  <div class="gift">🫶🏻</div>
+  <div class="card">
+    <h2 id="summaryHeading" style="font-family:'Dancing Script',cursive;color:#701e36;font-size:2rem;margin-bottom:8px;"></h2>
+    <ul class="summary-list" id="summaryList"></ul>
+  </div>
+  <button onclick="copyResults()">Copy My Choices 📋</button>
+  <p id="copyFeedback" class="small"></p>
+  <p>273 days & forever to go... Always yours,</p>
+  <h1>Your Krishna ❤️</h1>
+  <button class="secondary" onclick="show('intro')">Replay Journey 🔁</button>
+</section>
+
+<script>
+let noClicks = 0;
+const noReplies = [
+  "Achhaaa? Itna cute box hai... ek baar toh kholo na! 🥺",
+  "Haww! Krishna ne itne pyaar se banaya hai, ab toh Yes dabao! 🙈❤️",
+  "No option temporarily out of service hai, madam ji! 😌🎁",
+  "Bas ab aur nakhre nahi, Yesss pe click karo meri Radha! 😘"
+];
+
+let currentMood = 'soft';
+const moods = {
+  soft: {
+    title: "Soft Love 🧸💕",
+    subtitle: "Kitna pyaar chahiye aaj? Sliders set karo...",
+    switchText: "Switch to Dark Romance 🥀",
+    items: [
+      { label: "Warm Long Cuddles 🫂", val: 90 },
+      { label: "Forehead & Cheek Kisses 😘", val: 85 },
+      { label: "Holding Hands & Late-Night Talks 🌙", val: 95 },
+      { label: "Head Scratches & Pampering 🥰", val: 80 }
+    ]
+  },
+  dark: {
+    title: "Dark Romance 🥀🔥",
+    subtitle: "Thoda intense mood? Apna level choose karo...",
+    switchText: "Switch to Soft Love 🧸",
+    items: [
+      { label: "Playful Love Bites 🫦", val: 85 },
+      { label: "Slow Neck Kisses 💋", val: 90 },
+      { label: "Tight Possessive Hugs 🖤", val: 95 },
+      { label: "Close Midnight Slow Dance 🕯️", val: 80 }
+    ]
+  }
+};
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function noBox(){
+  document.getElementById('noMessage').textContent = noReplies[noClicks % noReplies.length];
+  noClicks++;
+}
+
+const checks = document.querySelectorAll('.giftCheck');
+checks.forEach(check => {
+  check.addEventListener('change', () => {
+    const total = checks.length;
+    const done = document.querySelectorAll('.giftCheck:checked').length;
+    document.getElementById('progressFill').style.width = (done / total * 100) + '%';
+    document.getElementById('progressText').textContent = done + ' / ' + total + ' found';
+    if(done === total){
+      document.getElementById('allFound').style.display = 'block';
+      document.getElementById('boxNext').style.display = 'inline-block';
+      burstHearts(16);
+    }
+  });
+});
+
+function startCountdown(){
+  show('timer');
+  let count = 5;
+  const display = document.getElementById('countdown');
+  display.textContent = count;
+  const interval = setInterval(() => {
+    count--;
+    if(count > 0){
+      display.textContent = count;
+    } else {
+      clearInterval(interval);
+      show('icecream');
+      burstHearts(18);
+    }
+  }, 1000);
+}
+
+function openMood(type){
+  currentMood = type;
+  const data = moods[type];
+  document.getElementById('moodTitle').textContent = data.title;
+  document.getElementById('moodSubtitle').textContent = data.subtitle;
+  document.getElementById('switchMoodBtn').textContent = data.switchText;
+
+  const container = document.getElementById('slidersContainer');
+  container.innerHTML = '';
+  data.items.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'slider-group';
+    div.innerHTML = `
+      <div class="slider-header">
+        <span>${item.label}</span>
+        <span id="val-${idx}">${item.val}%</span>
+      </div>
+      <input type="range" min="0" max="100" value="${item.val}" oninput="updateSlider(${idx}, this.value)">
+    `;
+    container.appendChild(div);
+  });
+  show('moodScreen');
+}
+
+function updateSlider(idx, val){
+  moods[currentMood].items[idx].val = Number(val);
+  document.getElementById('val-' + idx).textContent = val + '%';
+}
+
+function toggleMood(){
+  openMood(currentMood === 'soft' ? 'dark' : 'soft');
+}
+
+function lockMood(){
+  const data = moods[currentMood];
+  document.getElementById('summaryHeading').textContent = "Radha's Pick: " + data.title;
+  const list = document.getElementById('summaryList');
+  list.innerHTML = '';
+  data.items.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = `• ${item.label}: ${item.val}%`;
+    list.appendChild(li);
+  });
+  document.getElementById('copyFeedback').textContent = '';
+  burstHearts(20);
+  show('end');
+}
+
+function copyResults(){
+  const data = moods[currentMood];
+  const lines = [
+    `My Mood Pick: ${data.title}`,
+    ...data.items.map(i => `- ${i.label}: ${i.val}%`)
+  ].join('\n');
+  navigator.clipboard.writeText(lines).then(() => {
+    document.getElementById('copyFeedback').textContent = "Copied! Ab WhatsApp pe paste karke Krishna ko bhej do 😘";
+  }).catch(() => {
+    document.getElementById('copyFeedback').textContent = "Screenshot leke Krishna ko bhej do! ❤️";
+  });
+}
+
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = ['❤️','💕','💗','✨'][Math.floor(Math.random()*4)];
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.fontSize = (15 + Math.random()*20) + 'px';
+  heart.style.animationDuration = (4 + Math.random()*4) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+function burstHearts(n){
+  for(let i = 0; i < n; i++) setTimeout(createHeart, i * 80);
+}
+setInterval(createHeart, 750);
+</script>
+</body>
+</html>
